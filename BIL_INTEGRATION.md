@@ -18,15 +18,15 @@ to `mujoco.FatalError`.
 
 ## Environment
 
-Run these commands from the ActionFlow repository root.
+Run the setup script from the ActionFlow repository root.
 
 ```bash
-git submodule update --init --recursive -- deps/equidiff
 bash scripts/setup_mimicgen.sh
 ```
 
-The `actionflow-mimicgen` Pixi environment adds the repository root and
-`deps/equidiff` to `PYTHONPATH`. The wrapper imports environment helpers from
+The setup script initializes the EquiDiff submodule and installs both projects
+in editable mode in the `actionflow-mimicgen` Pixi environment.
+The wrapper imports environment helpers from
 `actionflow.robomimic_mimicgen`. Only the evaluator loads the checkpoint
 factories from `actionflow.robomimic_ext`.
 
