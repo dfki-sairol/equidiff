@@ -152,15 +152,15 @@ class BILCheckpointPolicy(nn.Module):
         if requested_device.type == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA was requested, but torch.cuda.is_available() is false")
 
-        # These imports register BIL checkpoint factories and pull in the
+        # These imports register ActionFlow checkpoint factories and pull in the
         # diffusion stack.  Keep them local to construction so importing this
         # adapter in an environment worker never imports diffusers or
         # transformers.  Policy construction only happens in the evaluator's
         # parent process.
-        import robomimic_ext.algo  # noqa: F401
-        import robomimic_ext.config  # noqa: F401
+        import actionflow.robomimic_ext.algo  # noqa: F401
+        import actionflow.robomimic_ext.config  # noqa: F401
         from robomimic.utils.file_utils import maybe_dict_from_checkpoint
-        from robomimic_ext.utils.file_utils import policy_from_checkpoint
+        from actionflow.robomimic_ext.utils.file_utils import policy_from_checkpoint
 
         checkpoint = maybe_dict_from_checkpoint(ckpt_path=checkpoint_path)
         (

@@ -9,11 +9,11 @@ import numpy as np
 from gym import spaces
 from scipy.spatial.transform import Rotation
 
-from robomimic_mimicgen.utils.mimicgen_env import (
+from actionflow.robomimic_mimicgen.utils.mimicgen_env import (
     MimicGenRolloutEnv,
     restore_controller_after_state_restore,
 )
-from robomimic_mimicgen.utils.obs_utils import build_obs_dict
+from actionflow.robomimic_mimicgen.utils.obs_utils import build_obs_dict
 
 
 CALIBRATION_OBS_KEY = "bil_body_to_site_rotation"
